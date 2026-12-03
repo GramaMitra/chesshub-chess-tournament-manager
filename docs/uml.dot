@@ -1,0 +1,51 @@
+digraph G {
+  rankdir=BT; fontname="Helvetica"; nodesep=0.4; ranksep=0.7; splines=true;
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#fdfbf5", color="#1b2433"];
+  edge [fontname="Helvetica", fontsize=9, color="#1b2433"];
+
+  Entity [label="{«abstract»\nEntity|- _id: int|+ id: int\l+ describe(): str «abstract»\l}", fillcolor="#f3e7c9"];
+  Player [label="{Player|- _username, _full_name\l- _country, _fide_rating, _title\l|+ username, full_name (property)\l+ fide_rating, title (property)\l+ describe(): str\l+ from_row(row): Player\l}"];
+  Tournament [label="{Tournament|- _name, _status\l- _start_date, _end_date\l- _max_participants, _total_rounds\l|+ set_dates(start, end)\l+ accepts_registration: bool\l+ describe(): str\l}"];
+  Player -> Entity [arrowhead=empty]; Tournament -> Entity [arrowhead=empty];
+
+  PairingStrategy [label="{«abstract»\nPairingStrategy|+ name: str\l|+ pair(ctx): PairingResult\l# _order(ctx) «abstract»\l# _choose_bye(order)\l# _solve(players, played)\l# _colors(a, b, round)\l}", fillcolor="#f3e7c9"];
+  SwissPairing [label="{SwissPairing||# _order(ctx)\l}"];
+  RandomPairing [label="{RandomPairing|- _rng: Random\l|# _order(ctx)\l}"];
+  SwissPairing -> PairingStrategy [arrowhead=empty]; RandomPairing -> PairingStrategy [arrowhead=empty];
+
+  BaseRepository [label="{«abstract»\nBaseRepository\<T\>|# _db: Database\l|+ list_all(): list[T]\l+ get(id): T\l+ add(entity): T\l+ update(entity)\l+ delete(id)\l}", fillcolor="#f3e7c9"];
+  PlayerRepository [label="{PlayerRepository||}"]; TournamentRepository [label="{TournamentRepository||+ cancel(id)\l}"];
+  PlayerRepository -> BaseRepository [arrowhead=empty]; TournamentRepository -> BaseRepository [arrowhead=empty];
+  RoundRepository [label="{RoundRepository||+ create_next(tid)\l+ pairing_context(rid)\l}"];
+  MatchRepository [label="{MatchRepository||+ list_for_round(rid)\l+ list_with_moves()\l}"];
+  MoveRepository [label="{MoveRepository||+ pgn_of(mid)\l+ replace_game(mid, moves)\l}"];
+
+  Database [label="{«singleton»\nDatabase|- _instance: Database\l- _conn (private)\l|+ query(sql, params)\l+ execute(sql, params)\l+ call(procedure, *args)\l+ transaction()\l}", fillcolor="#d9e6f5"];
+  Err [label="{ChessHubError|}"]; Val [label="{ValidationError|}"]; Nf [label="{NotFoundError|}"]; Rule [label="{BusinessRuleError|}"]; Dbu [label="{DatabaseUnavailableError|}"]; Dbu -> Err [arrowhead=empty];
+  Val -> Err [arrowhead=empty]; Nf -> Err [arrowhead=empty]; Rule -> Err [arrowhead=empty];
+
+  RegistrationService [label="{RegistrationService||+ register / confirm / withdraw\l+ overview(tid)\l}"];
+  RoundService [label="{RoundService|- _strategy: PairingStrategy\l|+ create_next_round(tid)\l+ propose_pairings(rid)\l+ save_pairings(rid, result)\l+ record_result(mid, result)\l}"];
+  StatsService [label="{StatsService||+ standings(tid)\l+ player_stats(pid)\l+ player_history(pid)\l}"];
+  ReplayService [label="{ReplayService||+ load(mid): GameReplay\l+ import_pgn(mid, text)\l}"];
+  GameReplay [label="{GameReplay|- _moves: list[Move]\l- _index: int\l|+ goto / first / last / next / prev\l+ fen(): str\l+ svg(size): str\l}"];
+
+  RoundService -> PairingStrategy [arrowhead=odiamond, label="strategy"];
+  RoundService -> RoundRepository [arrowhead=vee, style=dashed];
+  RoundService -> MatchRepository [arrowhead=vee, style=dashed];
+  ReplayService -> GameReplay [arrowhead=vee, style=dashed, label="creates"];
+  ReplayService -> MoveRepository [arrowhead=vee, style=dashed];
+  RegistrationService -> Database [arrowhead=vee, style=dashed];
+  StatsService -> Database [arrowhead=vee, style=dashed];
+  BaseRepository -> Database [arrowhead=vee, style=dashed];
+  RoundRepository -> BaseRepository [arrowhead=empty, style=dotted];
+  MatchRepository -> BaseRepository [arrowhead=empty, style=dotted];
+  MoveRepository -> BaseRepository [arrowhead=empty, style=dotted];
+
+  BasePage [label="{«abstract»\nBasePage (QWidget)|# ctx: MainWindow\l|+ refresh() «abstract»\l+ say(text)\l}", fillcolor="#f3e7c9"];
+  Pages [label="{PlayersPage, TournamentsPage,\nRegistrationPage, RoundsPage,\nStandingsPage, StatsPage, ReplayPage||+ refresh()\l}"];
+  MainWindow [label="{MainWindow (QMainWindow)|- pages: list[BasePage]\l|+ refresh_all()\l+ status(text)\l}"];
+  Pages -> BasePage [arrowhead=empty];
+  MainWindow -> BasePage [arrowhead=odiamond, label="1..*"];
+  Pages -> RoundService [arrowhead=vee, style=dashed, label="uses"];
+}
