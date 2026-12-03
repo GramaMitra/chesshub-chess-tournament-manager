@@ -1,0 +1,12 @@
+digraph G { rankdir=BT; fontname="Helvetica"; nodesep=0.35; ranksep=0.6; node [shape=record, fontname="Helvetica", fontsize=14, style=filled, fillcolor="#fdfbf5", color="#1b2433"]; edge [fontname="Helvetica", fontsize=12, color="#1b2433"];
+  Entity [label="{«abstract»\nEntity|- _id: int|+ id: int\l+ describe(): str «abstract»\l}", fillcolor="#f3e7c9"];
+  Player [label="{Player|- _username, _full_name\l- _country, _fide_rating, _title\l|+ username, full_name,\l  country, fide_rating, title\l  (property + validasi)\l+ describe(): str\l+ from_row(row): Player\l}"];
+  Tournament [label="{Tournament|- _name, _status\l- _start_date, _end_date\l- _max_participants\l- _total_rounds\l|+ set_dates(start, end)\l+ accepts_registration: bool\l+ describe(): str\l+ from_row(row)\l}"];
+  Player -> Entity [arrowhead=empty]; Tournament -> Entity [arrowhead=empty];
+  Round [label="{«dataclass»\nRound|+ round_id, tournament_id\l+ round_number, status\l}", fillcolor="#e8eef7"];
+  Match [label="{«dataclass»\nMatch|+ match_id, round_id\l+ white, black\l+ result, status\l|+ label: str\l}", fillcolor="#e8eef7"];
+  Move [label="{«dataclass»\nMove|+ ply, notation\l+ fen_after\l}", fillcolor="#e8eef7"];
+  Round -> Tournament [arrowhead=vee, style=dashed, label="milik 1"];
+  Match -> Round [arrowhead=vee, style=dashed, label="di dalam 1"];
+  Move -> Match [arrowhead=vee, style=dashed, label="bagian dari 1"];
+}

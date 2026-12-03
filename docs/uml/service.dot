@@ -1,0 +1,18 @@
+digraph G { rankdir=BT; nodesep=0.4; ranksep=0.7;
+  node [shape=record, fontname="Helvetica", fontsize=14, style=filled, fillcolor="#fdfbf5", color="#1b2433"]; edge [fontname="Helvetica", fontsize=12, color="#1b2433"];
+  RegistrationService [label="{RegistrationService||+ register / confirm / withdraw\l+ overview(tid)\l}"];
+  RoundService [label="{RoundService|- _strategy: PairingStrategy\l|+ strategy (property)\l+ create_next_round(tid)\l+ propose_pairings(rid)\l+ save_pairings(rid, result)\l+ generate_and_save(rid)\l+ record_result(mid, result, pgn)\l}"];
+  StatsService [label="{StatsService||+ standings(tid)\l+ player_stats(pid)\l+ player_history(pid)\l}"];
+  ReplayService [label="{ReplayService||+ load(mid): GameReplay\l+ import_pgn(mid, text): int\l}"];
+  PS [label="{«abstract»\nPairingStrategy|+ pair(ctx)\l}", fillcolor="#f3e7c9"];
+  Repos [label="{Repository|RoundRepository, MatchRepository\lMoveRepository\l}"];
+  GR [label="{GameReplay}"];
+  Db [label="{«singleton»\nDatabase|query / call / transaction\l}", fillcolor="#d9e6f5"];
+  RoundService -> PS [arrowhead=odiamond, label="strategy"];
+  RoundService -> Repos [arrowhead=vee, style=dashed];
+  ReplayService -> Repos [arrowhead=vee, style=dashed];
+  ReplayService -> GR [arrowhead=vee, style=dashed, label="membuat"];
+  RegistrationService -> Db [arrowhead=vee, style=dashed, label="CALL pr_..."];
+  StatsService -> Db [arrowhead=vee, style=dashed, label="SELECT fn_..."];
+  Repos -> Db [arrowhead=vee, style=dashed];
+}

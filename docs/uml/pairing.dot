@@ -1,0 +1,15 @@
+digraph G { rankdir=BT; fontname="Helvetica"; nodesep=0.35; ranksep=0.6; node [shape=record, fontname="Helvetica", fontsize=14, style=filled, fillcolor="#fdfbf5", color="#1b2433"]; edge [fontname="Helvetica", fontsize=12, color="#1b2433"];
+  PairingStrategy [label="{«abstract»\nPairingStrategy|+ name: str\l|+ pair(ctx): PairingResult\l# _order(ctx) «abstract»\l# _choose_bye(order): int\l# _solve(players, played, allow_rematch)\l# _colors(a, b, round_number)\l}", fillcolor="#f3e7c9"];
+  SwissPairing [label="{SwissPairing||# _order(ctx)\l}"];
+  RandomPairing [label="{RandomPairing|- _rng: Random\l|# _order(ctx)\l}"];
+  SwissPairing -> PairingStrategy [arrowhead=empty]; RandomPairing -> PairingStrategy [arrowhead=empty];
+  PairingContext [label="{«dataclass»\nPairingContext|+ round_number: int\l+ players: tuple\l+ played: frozenset\l}", fillcolor="#e8eef7"];
+  PlayerEntry [label="{«dataclass»\nPlayerEntry|+ player_id, rating\l+ score, whites, had_bye\l}", fillcolor="#e8eef7"];
+  PairingResult [label="{«dataclass»\nPairingResult|+ pairs: tuple\l+ bye_player_id: int\l|+ to_json(): list[dict]\l}", fillcolor="#e8eef7"];
+  PairingStrategy -> PairingContext [arrowhead=vee, style=dashed, label="menerima"];
+  PairingStrategy -> PairingResult [arrowhead=vee, style=dashed, label="menghasilkan"];
+  PairingContext -> PlayerEntry [arrowhead=vee, label="1..*"];
+  GameReplay [label="{GameReplay|- _moves: list[Move]\l- _index: int\l|+ goto / first / last\l+ next / prev\l+ fen(): str, svg(size): str\l+ at_end: bool\l}"];
+  Move [label="{«dataclass»\nMove|+ ply, notation, fen_after\l}", fillcolor="#e8eef7"];
+  GameReplay -> Move [arrowhead=vee, label="0..*"];
+}

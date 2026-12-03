@@ -1,0 +1,13 @@
+digraph G { rankdir=TB; nodesep=0.3; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=15, color="#1b2433", margin="0.25,0.12"]; edge [color="#1b2433", arrowsize=0.8];
+  a [label="1. Panitia membuat turnamen\n(kuota peserta, jumlah ronde)", fillcolor="#f3e7c9"];
+  b [label="2. Pemain didaftarkan (pending)\nkuota dijaga database", fillcolor="#f3e7c9"];
+  c [label="3. Panitia mengonfirmasi atau membatalkan pendaftaran", fillcolor="#f3e7c9"];
+  d [label="4. Wasit membuat ronde berikutnya", fillcolor="#d9e6f5"];
+  e [label="5. Aplikasi mengusulkan pairing\n(strategi Swiss atau acak)", fillcolor="#e6f2e0"];
+  f [label="6. Wasit meninjau lalu menyimpan pairing\n(satu transaksi atomik; bye bila peserta ganjil)", fillcolor="#d9e6f5"];
+  g [label="7. Wasit mencatat hasil tiap match\n(1-0, 1/2-1/2, 0-1; PGN opsional)", fillcolor="#d9e6f5"];
+  h [label="8. Database menutup ronde dan turnamen otomatis\nbila match terakhir selesai", fillcolor="#e6f2e0"];
+  i [label="9. Klasemen, statistik pemain, dan replay partai\ndiakses panitia, pelatih, dan pemain", fillcolor="#fbe3d6"];
+  a->b->c->d->e->f->g->h->i; h->d [style=dashed, label=" ronde berikutnya", fontname="Helvetica", fontsize=13, constraint=false];
+}

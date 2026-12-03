@@ -43,4 +43,4 @@ Python 3, PostgreSQL 16, PySide6.
 
 ## Repositori
 
-Tautan GitHub: https://github.com/GramaMitra/chesshub-chess-tournament-manager 
+Tautan GitHub: https://github.com/GramaMitra/chesshub-chess-tournament-manager

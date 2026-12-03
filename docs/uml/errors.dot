@@ -1,0 +1,4 @@
+digraph G { rankdir=BT; fontname="Helvetica"; nodesep=0.35; ranksep=0.6; node [shape=record, fontname="Helvetica", fontsize=14, style=filled, fillcolor="#fdfbf5", color="#1b2433"]; edge [fontname="Helvetica", fontsize=12, color="#1b2433"]; rankdir=BT;
+  Err [label="{ChessHubError|}"]; Val [label="{ValidationError|}"]; Nf [label="{NotFoundError|}"]; Rule [label="{BusinessRuleError|}"]; Dbu [label="{DatabaseUnavailableError|}"];
+  Val -> Err [arrowhead=empty]; Nf -> Err [arrowhead=empty]; Rule -> Err [arrowhead=empty]; Dbu -> Err [arrowhead=empty];
+}

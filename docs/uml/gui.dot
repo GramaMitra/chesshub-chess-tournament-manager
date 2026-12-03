@@ -1,0 +1,12 @@
+digraph G { rankdir=BT; fontname="Helvetica"; nodesep=0.35; ranksep=0.6; node [shape=record, fontname="Helvetica", fontsize=14, style=filled, fillcolor="#fdfbf5", color="#1b2433"]; edge [fontname="Helvetica", fontsize=12, color="#1b2433"];
+  BasePage [label="{«abstract»\nBasePage (QWidget)|# ctx: MainWindow\l|+ refresh() «abstract»\l+ say(text)\l}", fillcolor="#f3e7c9"];
+  Pages [label="{PlayersPage, TournamentsPage, RegistrationPage\lRoundsPage, StandingsPage, StatsPage\lReplayPage, SqlCodePage, LogPage\l|+ refresh()  (override)\l}"];
+  Mixin [label="{TournamentPickerMixin||+ combobox turnamen\l}", fillcolor="#e8eef7"];
+  Pages -> BasePage [arrowhead=empty]; Pages -> Mixin [arrowhead=empty, style=dashed, label="Registration,\lRounds, Standings"];
+  MainWindow [label="{MainWindow (QMainWindow)|- pages: list[BasePage]\l|+ refresh_all()\l+ status(text)\l+ set_scale(value)\l}"];
+  MainWindow -> BasePage [arrowhead=odiamond, label="1..*"];
+  Svc [label="{Service layer|RegistrationService, RoundService\lStatsService, ReplayService\l}", fillcolor="#d9e6f5"];
+  Pages -> Svc [arrowhead=vee, style=dashed, label="memanggil"];
+  Widgets [label="{Widget bersama|DataTable (QTableWidget)\lStatCard (QFrame)\l}", fillcolor="#e8eef7"];
+  Pages -> Widgets [arrowhead=vee, style=dashed, label="memakai"];
+}

@@ -1,0 +1,14 @@
+digraph G { rankdir=BT; fontname="Helvetica"; nodesep=0.35; ranksep=0.6; node [shape=record, fontname="Helvetica", fontsize=14, style=filled, fillcolor="#fdfbf5", color="#1b2433"]; edge [fontname="Helvetica", fontsize=12, color="#1b2433"];
+  Database [label="{«singleton»\nDatabase|- _instance: Database\l- _conn (private)\l- _in_tx, _log, _notices\l|+ query / query_one(sql, params)\l+ execute(sql, params)\l+ call(procedure, *args)\l+ transaction()\l+ configure(dsn) / reset()\l+ log, add_listener(fn)\l}", fillcolor="#d9e6f5"];
+  LogEntry [label="{«dataclass»\nLogEntry|+ at, kind, target\l+ sql, ms, ok, rows\l+ message\l}", fillcolor="#e8eef7"];
+  Database -> LogEntry [arrowhead=vee, label="merekam 0..*"];
+  BaseRepository [label="{«abstract»\nBaseRepository\<T\>|# _db: Database\l|+ list_all(): list[T] «abstract»\l+ get(id): T «abstract»\l+ add(entity): T «abstract»\l+ update(entity) «abstract»\l+ delete(id) «abstract»\l}", fillcolor="#f3e7c9"];
+  PlayerRepository [label="{PlayerRepository||}"];
+  TournamentRepository [label="{TournamentRepository||+ cancel(id)\l}"];
+  RoundRepository [label="{RoundRepository||+ list_for_tournament(tid)\l+ create_next(tid)\l+ pairing_context(tid, no)\l}"];
+  MatchRepository [label="{MatchRepository\n(baca-saja)||+ list_for_round(rid)\l+ list_with_moves()\l+ byes_for_round(rid)\l+ get(mid)\l}"];
+  MoveRepository [label="{MoveRepository||+ list_for_match(mid)\l+ pgn_of(mid)\l+ replace_game(mid, moves, pgn)\l}"];
+  PlayerRepository -> BaseRepository [arrowhead=empty]; TournamentRepository -> BaseRepository [arrowhead=empty]; RoundRepository -> BaseRepository [arrowhead=empty];
+  BaseRepository -> Database [arrowhead=vee, style=dashed, label="memakai"];
+  MatchRepository -> Database [arrowhead=vee, style=dashed]; MoveRepository -> Database [arrowhead=vee, style=dashed];
+}
